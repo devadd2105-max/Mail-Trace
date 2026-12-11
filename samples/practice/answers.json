@@ -1,0 +1,88 @@
+[
+ {
+  "file": "7-000-bank_notice.eml",
+  "label": "benign",
+  "kind": "bank_notice",
+  "expect": []
+ },
+ {
+  "file": "7-001-newsletter.eml",
+  "label": "benign",
+  "kind": "newsletter",
+  "expect": [
+   "link text lies (tracked newsletter link)"
+  ]
+ },
+ {
+  "file": "7-002-link_lies.eml",
+  "label": "malicious",
+  "kind": "link_lies",
+  "expect": [
+   "link text lies",
+   "DMARC fail"
+  ]
+ },
+ {
+  "file": "7-003-bank_notice.eml",
+  "label": "benign",
+  "kind": "bank_notice",
+  "expect": []
+ },
+ {
+  "file": "7-004-bec_reply_to.eml",
+  "label": "malicious",
+  "kind": "bec_reply_to",
+  "expect": [
+   "reply-to differs",
+   "DMARC fail"
+  ]
+ },
+ {
+  "file": "7-005-newsletter.eml",
+  "label": "benign",
+  "kind": "newsletter",
+  "expect": []
+ },
+ {
+  "file": "7-006-locked_zip.eml",
+  "label": "malicious",
+  "kind": "locked_zip",
+  "expect": [
+   "password-protected archive"
+  ]
+ },
+ {
+  "file": "7-007-display_spoof.eml",
+  "label": "malicious",
+  "kind": "display_spoof",
+  "expect": [
+   "display name spoof"
+  ]
+ },
+ {
+  "file": "7-008-bank_notice.eml",
+  "label": "benign",
+  "kind": "bank_notice",
+  "expect": []
+ },
+ {
+  "file": "7-009-newsletter.eml",
+  "label": "benign",
+  "kind": "newsletter",
+  "expect": []
+ },
+ {
+  "file": "7-010-double_ext.eml",
+  "label": "malicious",
+  "kind": "double_ext",
+  "expect": [
+   "double extension"
+  ]
+ },
+ {
+  "file": "7-011-bank_notice.eml",
+  "label": "benign",
+  "kind": "bank_notice",
+  "expect": []
+ }
+]

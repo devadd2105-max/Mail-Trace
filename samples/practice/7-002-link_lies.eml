@@ -1,0 +1,39 @@
+From: "Harbourbank" <service@harbourbank.example>
+To: ravi.kumar@acme-school.example
+Subject: Update
+Received: from host75.cheapvps.example (host75.cheapvps.example
+ [203.0.113.83]) by mx.acme-school.example with ESMTPS id 8e0becd7b0; Fri, 06
+ Nov 2026 15:13:07 +0800
+Authentication-Results: mx.acme-school.example; spf=softfail
+ smtp.mailfrom=service@harbourbank.example; dkim=none header.d=; dmarc=fail
+ header.from=harbourbank.example
+Return-Path: <service@harbourbank.example>
+Date: Fri, 06 Nov 2026 15:13:00 +0800
+Message-ID: <179698207140.726.12105011256423713120@harbourbank.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5156340936433978003=="
+
+--===============5156340936433978003==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see below.
+
+Thanks
+
+--===============5156340936433978003==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,
+
+Please see below.
+
+Thanks</p><p>Sign in at <a href=3D"https://login-658cd.webhost.example/harbou=
+rbank.example">https://www.harbourbank.example/account</a></p></body></html>
+
+--===============5156340936433978003==--

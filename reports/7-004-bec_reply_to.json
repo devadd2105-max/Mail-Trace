@@ -1,0 +1,59 @@
+{
+  "file": "samples/practice/7-004-bec_reply_to.eml",
+  "subject": "Your account",
+  "from": "Chloe Ng <chloe.ng@acme-school.example>",
+  "reply_to": [
+    "chloeng91@freemail.example"
+  ],
+  "return_path": "chloe.ng@acme-school.example",
+  "date": "2026-11-09T05:24:00+08:00",
+  "verdict": "suspicious",
+  "next_step": "Do not click or open anything. Report it to IT or forward it to your organisation's phishing address.",
+  "score": 100,
+  "authentication": {
+    "spf": "fail",
+    "dkim": "none",
+    "dmarc": "fail"
+  },
+  "auth_by": "mx.acme-school.example",
+  "origin": null,
+  "route": [
+    {
+      "hop": 1,
+      "from": "vps193.hosting.example",
+      "ip": "203.0.113.83",
+      "by": "mx.acme-school.example",
+      "time": "2026-11-09T05:24:03+08:00",
+      "delay_s": null
+    }
+  ],
+  "links": [],
+  "attachments": [],
+  "findings": [
+    {
+      "check": "reply-to differs",
+      "severity": "high",
+      "message": "Replies go to chloeng91@freemail.example, not to the sender's domain acme-school.example.",
+      "evidence": "Reply-To: chloeng91@freemail.example",
+      "meaning": "A common trick: the mail looks like it is from one organisation, but answers go to someone else.",
+      "attack": "T1656 Impersonation (business email compromise)"
+    },
+    {
+      "check": "DMARC fail",
+      "severity": "high",
+      "message": "The receiving server says DMARC failed for acme-school.example.",
+      "evidence": "by mx.acme-school.example",
+      "meaning": "The From domain's owner says mail like this should not be trusted.",
+      "attack": "T1566 Phishing (spoofed sender)"
+    },
+    {
+      "check": "SPF fail",
+      "severity": "high",
+      "message": "The sending server is not on the list of servers allowed to send for chloe.ng@acme-school.example.",
+      "evidence": "spf=fail",
+      "meaning": "SPF checks the envelope sender, which can differ from the From address people see.",
+      "attack": "T1566 Phishing (spoofed sender)"
+    }
+  ],
+  "parser_notes": []
+}

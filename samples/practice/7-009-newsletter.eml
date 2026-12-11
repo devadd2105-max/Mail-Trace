@@ -1,0 +1,39 @@
+Return-Path: <bounce-59a54a@mailer-esp.example>
+From: "Cloudsuite" <news@cloudsuite.example>
+To: chloe.ng@acme-school.example
+Subject: Update
+Received: from out8.mailer-esp.example (out8.mailer-esp.example
+ [198.51.100.31]) by mx.acme-school.example with ESMTPS id b2795e8229; Thu, 26
+ Nov 2026 09:34:08 +0800
+Authentication-Results: mx.acme-school.example; spf=pass
+ smtp.mailfrom=bounce-b1fee0@mailer-esp.example; dkim=pass
+ header.d=cloudsuite.example; dmarc=pass header.from=cloudsuite.example
+Date: Thu, 26 Nov 2026 09:34:00 +0800
+Message-ID: <179698207141.726.6555754591381494303@cloudsuite.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============1659010031754491981=="
+
+--===============1659010031754491981==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see below.
+
+Thanks
+
+--===============1659010031754491981==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,
+
+Please see below.
+
+Thanks</p><p><a href=3D"https://click.mailer-esp.example/c/cc019474031b">Read=
+ this month's update</a></p></body></html>
+
+--===============1659010031754491981==--

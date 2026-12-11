@@ -1,0 +1,32 @@
+From: "Payroll" <hr@payroll-c7a2.example>
+To: farid.ali@acme-school.example
+Subject: Update
+Received: from mail.payroll.example (mail.payroll.example [203.0.113.41]) by
+ mx.acme-school.example with ESMTPS id 864cdd2055; Mon, 09 Nov 2026 04:21:18
+ +0800
+Authentication-Results: mx.acme-school.example; spf=pass
+ smtp.mailfrom=hr@payroll-c7a2.example; dkim=none header.d=; dmarc=none
+ header.from=payroll.example
+Return-Path: <hr@payroll-c7a2.example>
+Date: Mon, 09 Nov 2026 04:21:00 +0800
+Message-ID: <179698207141.726.4805955943350980533@payroll-c7a2.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============4417832454483884768=="
+
+--===============4417832454483884768==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Your payslip is attached. Password: 2026
+
+--===============4417832454483884768==
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="payslip.zip"
+MIME-Version: 1.0
+
+UEsDBBQAAQAAACVNi11Rok6YFwAAABcAAAALAAAAcGF5c2xpcC50eHRoYXJtbGVzcyBwcmFjdGlj
+ZSBmaWxlClBLAQIUAxQAAQAAACVNi11Rok6YFwAAABcAAAALAAAAAAAAAAAAAACAAQAAAABwYXlz
+bGlwLnR4dFBLBQYAAAAAAQABADkAAABAAAAAAAA=
+
+--===============4417832454483884768==--

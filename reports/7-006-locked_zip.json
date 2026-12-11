@@ -1,0 +1,60 @@
+{
+  "file": "samples/practice/7-006-locked_zip.eml",
+  "subject": "Update",
+  "from": "Payroll <hr@payroll-c7a2.example>",
+  "reply_to": [],
+  "return_path": "hr@payroll-c7a2.example",
+  "date": "2026-11-09T04:21:00+08:00",
+  "verdict": "suspicious",
+  "next_step": "Do not click or open anything. Report it to IT or forward it to your organisation's phishing address.",
+  "score": 40,
+  "authentication": {
+    "spf": "pass",
+    "dkim": "none",
+    "dmarc": "none"
+  },
+  "auth_by": "mx.acme-school.example",
+  "origin": null,
+  "route": [
+    {
+      "hop": 1,
+      "from": "mail.payroll.example",
+      "ip": "203.0.113.41",
+      "by": "mx.acme-school.example",
+      "time": "2026-11-09T04:21:18+08:00",
+      "delay_s": null
+    }
+  ],
+  "links": [],
+  "attachments": [
+    {
+      "name": "payslip.zip",
+      "type": "ZIP (or Office file)",
+      "size": 143,
+      "sha256": "2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930",
+      "inside": [
+        "payslip.txt"
+      ],
+      "password": true
+    }
+  ],
+  "findings": [
+    {
+      "check": "password-protected archive",
+      "severity": "high",
+      "message": "'payslip.zip' is password-protected, so mail scanners cannot look inside.",
+      "evidence": "sha256 2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930",
+      "meaning": "Attackers do this on purpose and put the password in the mail.",
+      "attack": "T1027.013 Encrypted/Encoded File"
+    },
+    {
+      "check": "archive attachment",
+      "severity": "low",
+      "message": "'payslip.zip' is an archive; what is inside was not checked.",
+      "evidence": "sha256 2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930",
+      "meaning": "",
+      "attack": ""
+    }
+  ],
+  "parser_notes": []
+}

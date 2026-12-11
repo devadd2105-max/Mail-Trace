@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail-Trace: Reads a saved email and explains what looks wrong with it</title>
+<meta name="description" content="Mail-Trace reads a saved email (.eml) and explains who really sent it, whether SPF, DKIM and DMARC passed, which servers it went through, where each link really goes and what each attachment really is. Every finding has its evidence, a MITRE ATT&amp;CK technique and a next step. Python 3.10+ with no other packages; it never opens a link or runs an attachment.">
+<meta name="author" content="Balamurugan Devadarshan">
+<meta name="theme-color" content="#060b1f">
+<meta property="og:title" content="Mail-Trace: Reads a saved email and explains what looks wrong with it">
+<meta property="og:description" content="Mail-Trace reads a saved email (.eml) and explains who really sent it, whether SPF, DKIM and DMARC passed, which servers it went through, where each link really goes and what each attachment really is. Every finding has its evidence, a MITRE ATT&amp;CK technique and a next step. Python 3.10+ with no other packages; it never opens a link or runs an attachment.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/terminal.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+  <a class="who" href="https://devadd2105-max.github.io/"><span class="logo">BD</span><span><b>devadarshan</b>@sec:~/mail-trace</span></a>
+  <nav class="nav" aria-label="On this page"><a href="#finds">what it checks</a><a href="#run">run it</a><a href="#results">results</a><a href="#limits">honest limits</a><a href="#safety">safety</a></nav>
+</div></header>
+<main id="main" class="wrap">
+  <div class="term">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>~/mail-trace — bash</span></div>
+    <div class="body">
+      <p class="prompt" aria-hidden="true"><b>$</b> ./mail-trace --about<span class="cursor"></span></p>
+      <h1>Mail-Trace</h1>
+      <p class="tagline">Reads a saved email and explains what looks wrong with it</p>
+      <p class="summary">Mail-Trace reads a saved email (.eml) and explains who really sent it, whether SPF, DKIM and DMARC passed, which servers it went through, where each link really goes and what each attachment really is. Every finding has its evidence, a MITRE ATT&amp;CK technique and a next step. Python 3.10+ with no other packages; it never opens a link or runs an attachment.</p>
+      <ul class="chips" aria-label="ATT&amp;CK techniques and tools"><li>Email forensics</li><li>SPF / DKIM / DMARC</li><li>MITRE ATT&amp;CK</li><li>Python stdlib only</li></ul>
+      <div class="actions">
+        <a class="btn pri" href="https://github.com/devadd2105-max/Mail-Trace">View the code</a>
+        <a class="btn sec" href="#run">Run it</a>
+      </div>
+    </div>
+  </div>
+  <ul class="stats" aria-label="Key results"><li class="stat"><div class="v">623/623</div><div class="l">phishing flagged</div><div class="n">held-out practice emails</div></li><li class="stat"><div class="v">0/577</div><div class="l">false alarms</div><div class="n">on normal practice emails</div></li><li class="stat"><div class="v">70</div><div class="l">public emails</div><div class="n">CPython and mail-parser tests, no crashes</div></li><li class="stat"><div class="v">1/6</div><div class="l">evasions caught</div><div class="n">listed openly below</div></li></ul>
+  <section id="finds" aria-labelledby="h-finds"><h2 id="h-finds">what it checks</h2><div class="tbl"><table><thead><tr><th scope="col">Area</th><th scope="col">What Mail-Trace looks for</th></tr></thead><tbody><tr><td>Sender</td><td>Display names that show another address, brand names from other domains, lookalike and punycode domains, free-mail reply addresses</td></tr><tr><td>Authentication</td><td>DMARC, SPF and DKIM failures from the receiving server's own verdict; lines the sender wrote are ignored</td></tr><tr><td>Route</td><td>Every Received hop with its time gap, the first public IP, clocks that jump backwards</td></tr><tr><td>Links</td><td>Text that names one site but goes to another (T1566.002), bare IPs, shorteners, lookalike domains</td></tr><tr><td>Attachments</td><td>invoice.pdf.exe (T1036.007), a .pdf that is really a ZIP, risky files inside a ZIP, password-protected archives (T1027.013)</td></tr></tbody></table></div></section><section id="run" aria-labelledby="h-run"><h2 id="h-run">run it</h2><pre><code><span class="cm"># labelled practice emails, the same every time</span>
+<span class="p">$ </span>python -m mailtrace simulate practice/ --seed 7 -n 12
+<span class="p">$ </span>python -m mailtrace scan practice/ --brand harbourbank.example
+<span class="p">$ </span>python -m mailtrace scan mail.eml --format html -o report.html
+<span class="cm"># score the checks on emails they were not tuned on</span>
+<span class="p">$ </span>python -m mailtrace evaluate heldout</code></pre><ul class="log"><li><span class="tag warn">HIGH</span><span>DMARC fail: the receiving server says DMARC failed for harbourbank.example</span></li><li><span class="tag warn">HIGH</span><span>link text lies: shows www.harbourbank.example but goes to login-658cd.webhost.example</span></li><li><span class="tag warn">HIGH</span><span>reply-to differs: replies go to a free-mail address</span></li><li><span class="tag info">MEDIUM</span><span>password-protected archive: mail scanners cannot look inside</span></li><li><span class="tag info">ROUTE</span><span>hop 1 host75.cheapvps.example [203.0.113.83] -&gt; mx.acme-school.example</span></li></ul></section><section id="results" aria-labelledby="h-results"><h2 id="h-results">results</h2><div class="tbl"><table><thead><tr><th scope="col"></th><th scope="col">Phishing</th><th scope="col">Flagged</th><th scope="col">Normal</th><th scope="col">Flagged</th></tr></thead><tbody><tr><td>Seeds 1-5 (used while writing)</td><td class="num">158</td><td class="num">158</td><td class="num">142</td><td class="num">0</td></tr><tr><td>Seeds 101-120 (held out, run once)</td><td class="num">623</td><td class="num">623</td><td class="num">577</td><td class="num">0</td></tr></tbody></table></div><p>The simulator and the checks were written by the same person, so these numbers show each check works as designed, not a real-world rate. On 70 public test emails from <a href="https://github.com/python/cpython/tree/main/Lib/test/test_email/data">CPython</a> and <a href="https://github.com/SpamScope/mail-parser/tree/develop/tests/mails">mail-parser</a> it had <strong>no crashes</strong> and caught a fake PDF, risky files in ZIPs and a forged hop. It flagged one unsigned newsletter's tracking link by mistake. 5,000 damaged emails gave no unhandled errors.</p></section><section id="limits" aria-labelledby="h-limits"><h2 id="h-limits">honest limits</h2><div class="tbl"><table><thead><tr><th scope="col">Case</th><th scope="col">Result</th></tr></thead><tbody><tr><td>Brand plus a word (harbourbank-co.example)</td><td>caught</td></tr><tr><td>A real colleague's hacked account</td><td>missed</td></tr><tr><td>Phishing page on a real file-sharing site</td><td>missed</td></tr><tr><td>HTML attachment that builds a fake sign-in page</td><td>missed</td></tr><tr><td>Link hidden in a QR code</td><td>missed</td></tr><tr><td>Brand named only in the body</td><td>missed</td></tr><tr><td>Mailing list that breaks DMARC (harmless)</td><td>flagged</td></tr><tr><td>Forwarded mail that breaks SPF (harmless)</td><td>flagged</td></tr><tr><td>Vendor help desk on another domain (harmless)</td><td>flagged</td></tr><tr><td>Newsletter with a short link (harmless)</td><td>quiet</td></tr><tr><td>Supplier's macro spreadsheet (harmless)</td><td>flagged</td></tr></tbody></table></div><div class="callout">Mail-Trace catches tricks that leave marks in headers, links and file names. Mail from a real, correctly signed account has nothing wrong in it to find. It does no online lookups. <strong>Findings are leads to check, not proof.</strong></div></section><section id="safety" aria-labelledby="h-safety"><h2 id="h-safety">safety</h2><p>Mail-Trace only reads files. It never opens links, fetches pictures, sends mail or runs attachments. Attachments are hashed and their first bytes compared with their name; ZIP contents are listed by name only. Practice emails use <code>.example</code> domains and documentation addresses, and their attachments are plain text.</p></section>
+</main>
+<footer><div class="wrap">
+  <span>Built by Balamurugan <b>Devadarshan</b></span>
+  <span><a href="https://devadd2105-max.github.io/">Portfolio</a> · <a href="https://github.com/devadd2105-max/Mail-Trace">Source on GitHub</a></span>
+</div></footer>
+</body>
+</html>

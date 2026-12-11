@@ -1,0 +1,20 @@
+Mail-Trace: samples/practice/7-004-bec_reply_to.eml
+  Subject : Your account
+  From    : Chloe Ng <chloe.ng@acme-school.example>
+  Reply-To: chloeng91@freemail.example
+  Verdict : SUSPICIOUS (score 100/100)
+  Next    : Do not click or open anything. Report it to IT or forward it to your organisation's phishing address.
+  Checks  : spf=fail, dkim=none, dmarc=fail
+
+  [HIGH  ] reply-to differs: Replies go to chloeng91@freemail.example, not to the sender's domain acme-school.example.
+           evidence: Reply-To: chloeng91@freemail.example
+           why it matters: A common trick: the mail looks like it is from one organisation, but answers go to someone else.
+  [HIGH  ] DMARC fail: The receiving server says DMARC failed for acme-school.example.
+           evidence: by mx.acme-school.example
+           why it matters: The From domain's owner says mail like this should not be trusted.
+  [HIGH  ] SPF fail: The sending server is not on the list of servers allowed to send for chloe.ng@acme-school.example.
+           evidence: spf=fail
+           why it matters: SPF checks the envelope sender, which can differ from the From address people see.
+
+  Route (1 = closest to the sender):
+    1. vps193.hosting.example [203.0.113.83] -> mx.acme-school.example

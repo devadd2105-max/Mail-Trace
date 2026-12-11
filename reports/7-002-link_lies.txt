@@ -1,0 +1,19 @@
+Mail-Trace: samples/practice/7-002-link_lies.eml
+  Subject : Update
+  From    : Harbourbank <service@harbourbank.example>
+  Verdict : SUSPICIOUS (score 85/100)
+  Next    : Do not click or open anything. Report it to IT or forward it to your organisation's phishing address.
+  Checks  : spf=softfail, dkim=none, dmarc=fail
+
+  [HIGH  ] DMARC fail: The receiving server says DMARC failed for harbourbank.example.
+           evidence: by mx.acme-school.example
+           why it matters: The From domain's owner says mail like this should not be trusted.
+  [HIGH  ] link text lies: A link shows www.harbourbank.example but goes to login-658cd.webhost.example.
+           evidence: https://www.harbourbank.example/account -> https://login-658cd.webhost.example/harbourbank.example
+           why it matters: This is the classic phishing link.
+  [MEDIUM] SPF softfail: The sending server is not on the list of servers allowed to send for service@harbourbank.example.
+           evidence: spf=softfail
+           why it matters: SPF checks the envelope sender, which can differ from the From address people see.
+
+  Route (1 = closest to the sender):
+    1. host75.cheapvps.example [203.0.113.83] -> mx.acme-school.example

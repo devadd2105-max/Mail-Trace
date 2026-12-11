@@ -1,0 +1,39 @@
+Return-Path: <bounce-99950@mailer-esp.example>
+From: "Harbourbank" <news@harbourbank.example>
+To: chloe.ng@acme-school.example
+Subject: Update
+Received: from out2.mailer-esp.example (out2.mailer-esp.example
+ [198.51.100.42]) by mx.acme-school.example with ESMTPS id f6cad4a26; Tue, 17
+ Nov 2026 15:25:17 +0800
+Authentication-Results: mx.acme-school.example; spf=pass
+ smtp.mailfrom=bounce-36f675@mailer-esp.example; dkim=pass
+ header.d=harbourbank.example; dmarc=pass header.from=harbourbank.example
+Date: Tue, 17 Nov 2026 15:25:00 +0800
+Message-ID: <179698207140.726.7373884531799058912@harbourbank.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3481141229314191300=="
+
+--===============3481141229314191300==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see below.
+
+Thanks
+
+--===============3481141229314191300==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,
+
+Please see below.
+
+Thanks</p><p><a href=3D"https://click.mailer-esp.example/c/6b0d6f03675a">www.=
+harbourbank.example</a></p></body></html>
+
+--===============3481141229314191300==--

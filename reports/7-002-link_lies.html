@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail-Trace report</title><style>:root{--bg:#060b1f;--bg2:#0b1330;--line:#27387a;--blue2:#8aa0ff;--y:#fdc500;--tx:#e8edff;--mu:#b6c2ef;--red:#ff6b6b}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 20px}
+.term{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 22px}
+h1{font:700 26px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--y);margin:0 0 6px}
+h2{font:600 17px ui-monospace,Menlo,monospace;color:var(--blue2);margin:26px 0 10px}h2:before{content:"$ ";color:var(--y)}
+.mu{color:var(--mu)}code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.v{font:700 20px ui-monospace,Menlo,monospace}.v-suspicious{color:var(--red)}.v-check{color:var(--y)}.v-no{color:#7ee2a8}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:600}.sev-high{color:var(--red);font-weight:700}.sev-medium{color:var(--y)}.sev-low{color:var(--mu)}</style></head><body><main>
+<div class="term"><h1>mail-trace report</h1><div class="mu">Update</div><div class="mono mu">Harbourbank &lt;service@harbourbank.example&gt;</div></div>
+<div class="term"><div class="v v-suspicious">suspicious &middot; 85/100</div><div>Do not click or open anything. Report it to IT or forward it to your organisation&#x27;s phishing address.</div>
+<div class="mu mono">spf=softfail, dkim=none, dmarc=fail</div></div>
+<h2>findings</h2><table><tr><th>Severity</th><th>Check</th><th>What it means</th></tr><tr><td class='sev-high'>high</td><td><b>DMARC fail</b><br><span class='mu'>T1566 Phishing (spoofed sender)</span></td><td>The receiving server says DMARC failed for harbourbank.example.<br><span class=mu>The From domain&#x27;s owner says mail like this should not be trusted.</span><br><code>by mx.acme-school.example</code></td></tr><tr><td class='sev-high'>high</td><td><b>link text lies</b><br><span class='mu'>T1566.002 Spearphishing Link</span></td><td>A link shows www.harbourbank.example but goes to login-658cd.webhost.example.<br><span class=mu>This is the classic phishing link.</span><br><code>https://www.harbourbank.example/account -&gt; https://login-658cd.webhost.example/harbourbank.example</code></td></tr><tr><td class='sev-medium'>medium</td><td><b>SPF softfail</b><br><span class='mu'></span></td><td>The sending server is not on the list of servers allowed to send for service@harbourbank.example.<br><span class=mu>SPF checks the envelope sender, which can differ from the From address people see.</span><br><code>spf=softfail</code></td></tr></table>
+<h2>route</h2><p class="mu">Hop 1 is closest to the sender. Only the hops added by your own servers can be trusted; earlier lines can be made up.</p><table><tr><th>Hop</th><th>From</th><th>IP</th><th>By</th><th>Delay (s)</th></tr><tr><td>1</td><td class='mono'>host75.cheapvps.example</td><td class='mono'>203.0.113.83</td><td class='mono'>mx.acme-school.example</td><td></td></tr></table>
+<h2>links</h2><table><tr><th>Shows</th><th>Goes to</th></tr><tr><td>https://www.harbourbank.example/account</td><td class='mono'>login-658cd.webhost.example</td></tr></table>
+
+<p class="mu">Made by Mail-Trace. Findings are leads to check, not proof.</p></main></body></html>

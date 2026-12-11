@@ -1,0 +1,15 @@
+Mail-Trace: samples/practice/7-006-locked_zip.eml
+  Subject : Update
+  From    : Payroll <hr@payroll-c7a2.example>
+  Verdict : SUSPICIOUS (score 40/100)
+  Next    : Do not click or open anything. Report it to IT or forward it to your organisation's phishing address.
+  Checks  : spf=pass, dkim=none, dmarc=none
+
+  [HIGH  ] password-protected archive: 'payslip.zip' is password-protected, so mail scanners cannot look inside.
+           evidence: sha256 2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930
+           why it matters: Attackers do this on purpose and put the password in the mail.
+  [LOW   ] archive attachment: 'payslip.zip' is an archive; what is inside was not checked.
+           evidence: sha256 2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930
+
+  Route (1 = closest to the sender):
+    1. mail.payroll.example [203.0.113.41] -> mx.acme-school.example

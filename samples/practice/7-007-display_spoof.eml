@@ -1,0 +1,21 @@
+From: "support@paylink.example" <noreply37@freemail.example>
+To: farid.ali@acme-school.example
+Subject: Update
+Received: from mail-sor-f41.google.example (mail-sor-f41.google.example
+ [203.0.113.87]) by mx.acme-school.example with ESMTPS id 6b830e07bc; Mon, 16
+ Nov 2026 15:10:03 +0800
+Authentication-Results: mx.acme-school.example; spf=pass
+ smtp.mailfrom=noreply37@freemail.example; dkim=pass
+ header.d=freemail.example; dmarc=none header.from=freemail.example
+Return-Path: <noreply37@freemail.example>
+Date: Mon, 16 Nov 2026 15:10:00 +0800
+Message-ID: <179698207141.726.11364759169048529644@freemail.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Hello,
+
+Please see below.
+
+Thanks

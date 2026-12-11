@@ -1,0 +1,39 @@
+From: "Harbourbank" <alerts@harbourbank.example>
+To: ben.lim@acme-school.example
+Subject: Action needed
+Received: from mta.harbourbank.example (mta.harbourbank.example
+ [198.51.100.32]) by mx.acme-school.example with ESMTPS id 7e1df9fd78; Mon, 02
+ Nov 2026 00:38:19 +0800
+Authentication-Results: mx.acme-school.example; spf=pass
+ smtp.mailfrom=alerts@harbourbank.example; dkim=pass
+ header.d=harbourbank.example; dmarc=pass header.from=harbourbank.example
+Return-Path: <alerts@harbourbank.example>
+Date: Mon, 02 Nov 2026 00:38:00 +0800
+Message-ID: <179698207142.726.3867725600612929505@harbourbank.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============2421387072089156589=="
+
+--===============2421387072089156589==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see below.
+
+Thanks
+
+--===============2421387072089156589==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,
+
+Please see below.
+
+Thanks</p><p>Log in at <a href=3D"https://www.harbourbank.example/login">www.=
+harbourbank.example</a></p></body></html>
+
+--===============2421387072089156589==--

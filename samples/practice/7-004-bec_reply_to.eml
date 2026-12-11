@@ -1,0 +1,18 @@
+Reply-To: chloeng91@freemail.example
+From: "Chloe Ng" <chloe.ng@acme-school.example>
+To: mei.tan@acme-school.example
+Subject: Your account
+Received: from vps193.hosting.example (vps193.hosting.example [203.0.113.83])
+ by mx.acme-school.example with ESMTPS id b68c38fb29; Mon, 09 Nov 2026
+ 05:24:03 +0800
+Authentication-Results: mx.acme-school.example; spf=fail
+ smtp.mailfrom=chloe.ng@acme-school.example; dkim=none header.d=; dmarc=fail
+ header.from=acme-school.example
+Return-Path: <chloe.ng@acme-school.example>
+Date: Mon, 09 Nov 2026 05:24:00 +0800
+Message-ID: <179698207140.726.14003481611642352125@acme-school.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+
+Are you at your desk? I need a quick favour, reply to me here.

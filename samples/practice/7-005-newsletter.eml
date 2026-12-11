@@ -1,0 +1,39 @@
+Return-Path: <bounce-881ed1@mailer-esp.example>
+From: "Parcelgo" <news@parcelgo.example>
+To: mei.tan@acme-school.example
+Subject: Invoice
+Received: from out7.mailer-esp.example (out7.mailer-esp.example
+ [198.51.100.41]) by mx.acme-school.example with ESMTPS id 3f4cbd87ad; Thu, 26
+ Nov 2026 16:26:11 +0800
+Authentication-Results: mx.acme-school.example; spf=pass
+ smtp.mailfrom=bounce-ae2eb1@mailer-esp.example; dkim=pass
+ header.d=parcelgo.example; dmarc=pass header.from=parcelgo.example
+Date: Thu, 26 Nov 2026 16:26:00 +0800
+Message-ID: <179698207141.726.9995001074373660168@parcelgo.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============8000482765799156996=="
+
+--===============8000482765799156996==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+Hello,
+
+Please see below.
+
+Thanks
+
+--===============8000482765799156996==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body><p>Hello,
+
+Please see below.
+
+Thanks</p><p><a href=3D"https://click.mailer-esp.example/c/506bc6f87718">Read=
+ this month's update</a></p></body></html>
+
+--===============8000482765799156996==--

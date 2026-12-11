@@ -1,0 +1,63 @@
+{
+  "file": "samples/practice/7-002-link_lies.eml",
+  "subject": "Update",
+  "from": "Harbourbank <service@harbourbank.example>",
+  "reply_to": [],
+  "return_path": "service@harbourbank.example",
+  "date": "2026-11-06T15:13:00+08:00",
+  "verdict": "suspicious",
+  "next_step": "Do not click or open anything. Report it to IT or forward it to your organisation's phishing address.",
+  "score": 85,
+  "authentication": {
+    "spf": "softfail",
+    "dkim": "none",
+    "dmarc": "fail"
+  },
+  "auth_by": "mx.acme-school.example",
+  "origin": null,
+  "route": [
+    {
+      "hop": 1,
+      "from": "host75.cheapvps.example",
+      "ip": "203.0.113.83",
+      "by": "mx.acme-school.example",
+      "time": "2026-11-06T15:13:07+08:00",
+      "delay_s": null
+    }
+  ],
+  "links": [
+    {
+      "shows": "https://www.harbourbank.example/account",
+      "goes_to": "login-658cd.webhost.example",
+      "href": "https://login-658cd.webhost.example/harbourbank.example"
+    }
+  ],
+  "attachments": [],
+  "findings": [
+    {
+      "check": "DMARC fail",
+      "severity": "high",
+      "message": "The receiving server says DMARC failed for harbourbank.example.",
+      "evidence": "by mx.acme-school.example",
+      "meaning": "The From domain's owner says mail like this should not be trusted.",
+      "attack": "T1566 Phishing (spoofed sender)"
+    },
+    {
+      "check": "link text lies",
+      "severity": "high",
+      "message": "A link shows www.harbourbank.example but goes to login-658cd.webhost.example.",
+      "evidence": "https://www.harbourbank.example/account -> https://login-658cd.webhost.example/harbourbank.example",
+      "meaning": "This is the classic phishing link.",
+      "attack": "T1566.002 Spearphishing Link"
+    },
+    {
+      "check": "SPF softfail",
+      "severity": "medium",
+      "message": "The sending server is not on the list of servers allowed to send for service@harbourbank.example.",
+      "evidence": "spf=softfail",
+      "meaning": "SPF checks the envelope sender, which can differ from the From address people see.",
+      "attack": ""
+    }
+  ],
+  "parser_notes": []
+}

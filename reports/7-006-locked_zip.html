@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mail-Trace report</title><style>:root{--bg:#060b1f;--bg2:#0b1330;--line:#27387a;--blue2:#8aa0ff;--y:#fdc500;--tx:#e8edff;--mu:#b6c2ef;--red:#ff6b6b}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.55 Manrope,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 20px}
+.term{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin:0 0 22px}
+h1{font:700 26px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--y);margin:0 0 6px}
+h2{font:600 17px ui-monospace,Menlo,monospace;color:var(--blue2);margin:26px 0 10px}h2:before{content:"$ ";color:var(--y)}
+.mu{color:var(--mu)}code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.v{font:700 20px ui-monospace,Menlo,monospace}.v-suspicious{color:var(--red)}.v-check{color:var(--y)}.v-no{color:#7ee2a8}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:600}.sev-high{color:var(--red);font-weight:700}.sev-medium{color:var(--y)}.sev-low{color:var(--mu)}</style></head><body><main>
+<div class="term"><h1>mail-trace report</h1><div class="mu">Update</div><div class="mono mu">Payroll &lt;hr@payroll-c7a2.example&gt;</div></div>
+<div class="term"><div class="v v-suspicious">suspicious &middot; 40/100</div><div>Do not click or open anything. Report it to IT or forward it to your organisation&#x27;s phishing address.</div>
+<div class="mu mono">spf=pass, dkim=none, dmarc=none</div></div>
+<h2>findings</h2><table><tr><th>Severity</th><th>Check</th><th>What it means</th></tr><tr><td class='sev-high'>high</td><td><b>password-protected archive</b><br><span class='mu'>T1027.013 Encrypted/Encoded File</span></td><td>&#x27;payslip.zip&#x27; is password-protected, so mail scanners cannot look inside.<br><span class=mu>Attackers do this on purpose and put the password in the mail.</span><br><code>sha256 2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930</code></td></tr><tr><td class='sev-low'>low</td><td><b>archive attachment</b><br><span class='mu'></span></td><td>&#x27;payslip.zip&#x27; is an archive; what is inside was not checked.<br><code>sha256 2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930</code></td></tr></table>
+<h2>route</h2><p class="mu">Hop 1 is closest to the sender. Only the hops added by your own servers can be trusted; earlier lines can be made up.</p><table><tr><th>Hop</th><th>From</th><th>IP</th><th>By</th><th>Delay (s)</th></tr><tr><td>1</td><td class='mono'>mail.payroll.example</td><td class='mono'>203.0.113.41</td><td class='mono'>mx.acme-school.example</td><td></td></tr></table>
+
+<h2>attachments</h2><p class="mu">Listed and hashed, never opened or run.</p><table><tr><th>Name</th><th>Really is</th><th>SHA-256</th></tr><tr><td class='mono'>payslip.zip</td><td>ZIP (or Office file)</td><td class='mono'>2076f8d020d095657f1ff207dac0c5f8899e87c636f494f66c25989c93940930</td></tr></table>
+<p class="mu">Made by Mail-Trace. Findings are leads to check, not proof.</p></main></body></html>

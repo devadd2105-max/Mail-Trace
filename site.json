@@ -1,0 +1,230 @@
+{
+ "name": "Mail-Trace",
+ "slug": "mail-trace",
+ "repo": "devadd2105-max/Mail-Trace",
+ "tagline": "Reads a saved email and explains what looks wrong with it",
+ "banner_tagline": "Email headers, links and attachments in, an explained verdict out",
+ "summary": "Mail-Trace reads a saved email (.eml) and explains who really sent it, whether SPF, DKIM and DMARC passed, which servers it went through, where each link really goes and what each attachment really is. Every finding has its evidence, a MITRE ATT&CK technique and a next step. Python 3.10+ with no other packages; it never opens a link or runs an attachment.",
+ "chips": [
+  "Email forensics",
+  "SPF / DKIM / DMARC",
+  "MITRE ATT&CK",
+  "Python stdlib only"
+ ],
+ "stats": [
+  {
+   "value": "623/623",
+   "label": "phishing flagged",
+   "note": "held-out practice emails"
+  },
+  {
+   "value": "0/577",
+   "label": "false alarms",
+   "note": "on normal practice emails"
+  },
+  {
+   "value": "70",
+   "label": "public emails",
+   "note": "CPython and mail-parser tests, no crashes"
+  },
+  {
+   "value": "1/6",
+   "label": "evasions caught",
+   "note": "listed openly below"
+  }
+ ],
+ "sections": [
+  {
+   "id": "finds",
+   "title": "what it checks",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Area",
+      "What Mail-Trace looks for"
+     ],
+     "rows": [
+      [
+       "Sender",
+       "Display names that show another address, brand names from other domains, lookalike and punycode domains, free-mail reply addresses"
+      ],
+      [
+       "Authentication",
+       "DMARC, SPF and DKIM failures from the receiving server's own verdict; lines the sender wrote are ignored"
+      ],
+      [
+       "Route",
+       "Every Received hop with its time gap, the first public IP, clocks that jump backwards"
+      ],
+      [
+       "Links",
+       "Text that names one site but goes to another (T1566.002), bare IPs, shorteners, lookalike domains"
+      ],
+      [
+       "Attachments",
+       "invoice.pdf.exe (T1036.007), a .pdf that is really a ZIP, risky files inside a ZIP, password-protected archives (T1027.013)"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "run",
+   "title": "run it",
+   "blocks": [
+    {
+     "type": "code",
+     "lines": [
+      "# labelled practice emails, the same every time",
+      "$ python -m mailtrace simulate practice/ --seed 7 -n 12",
+      "$ python -m mailtrace scan practice/ --brand harbourbank.example",
+      "$ python -m mailtrace scan mail.eml --format html -o report.html",
+      "# score the checks on emails they were not tuned on",
+      "$ python -m mailtrace evaluate heldout"
+     ]
+    },
+    {
+     "type": "log",
+     "items": [
+      {
+       "tag": "warn",
+       "label": "HIGH",
+       "text": "DMARC fail: the receiving server says DMARC failed for harbourbank.example"
+      },
+      {
+       "tag": "warn",
+       "label": "HIGH",
+       "text": "link text lies: shows www.harbourbank.example but goes to login-658cd.webhost.example"
+      },
+      {
+       "tag": "warn",
+       "label": "HIGH",
+       "text": "reply-to differs: replies go to a free-mail address"
+      },
+      {
+       "tag": "info",
+       "label": "MEDIUM",
+       "text": "password-protected archive: mail scanners cannot look inside"
+      },
+      {
+       "tag": "info",
+       "label": "ROUTE",
+       "text": "hop 1 host75.cheapvps.example [203.0.113.83] -> mx.acme-school.example"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "results",
+   "title": "results",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "",
+      "Phishing",
+      "Flagged",
+      "Normal",
+      "Flagged"
+     ],
+     "num": [1, 2, 3, 4],
+     "rows": [
+      [
+       "Seeds 1-5 (used while writing)",
+       "158",
+       "158",
+       "142",
+       "0"
+      ],
+      [
+       "Seeds 101-120 (held out, run once)",
+       "623",
+       "623",
+       "577",
+       "0"
+      ]
+     ]
+    },
+    {
+     "type": "p",
+     "text": "The simulator and the checks were written by the same person, so these numbers show each check works as designed, not a real-world rate. On 70 public test emails from [CPython](https://github.com/python/cpython/tree/main/Lib/test/test_email/data) and [mail-parser](https://github.com/SpamScope/mail-parser/tree/develop/tests/mails) it had **no crashes** and caught a fake PDF, risky files in ZIPs and a forged hop. It flagged one unsigned newsletter's tracking link by mistake. 5,000 damaged emails gave no unhandled errors."
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "title": "honest limits",
+   "blocks": [
+    {
+     "type": "table",
+     "head": [
+      "Case",
+      "Result"
+     ],
+     "rows": [
+      [
+       "Brand plus a word (harbourbank-co.example)",
+       "caught"
+      ],
+      [
+       "A real colleague's hacked account",
+       "missed"
+      ],
+      [
+       "Phishing page on a real file-sharing site",
+       "missed"
+      ],
+      [
+       "HTML attachment that builds a fake sign-in page",
+       "missed"
+      ],
+      [
+       "Link hidden in a QR code",
+       "missed"
+      ],
+      [
+       "Brand named only in the body",
+       "missed"
+      ],
+      [
+       "Mailing list that breaks DMARC (harmless)",
+       "flagged"
+      ],
+      [
+       "Forwarded mail that breaks SPF (harmless)",
+       "flagged"
+      ],
+      [
+       "Vendor help desk on another domain (harmless)",
+       "flagged"
+      ],
+      [
+       "Newsletter with a short link (harmless)",
+       "quiet"
+      ],
+      [
+       "Supplier's macro spreadsheet (harmless)",
+       "flagged"
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "text": "Mail-Trace catches tricks that leave marks in headers, links and file names. Mail from a real, correctly signed account has nothing wrong in it to find. It does no online lookups. **Findings are leads to check, not proof.**"
+    }
+   ]
+  },
+  {
+   "id": "safety",
+   "title": "safety",
+   "blocks": [
+    {
+     "type": "p",
+     "text": "Mail-Trace only reads files. It never opens links, fetches pictures, sends mail or runs attachments. Attachments are hashed and their first bytes compared with their name; ZIP contents are listed by name only. Practice emails use `.example` domains and documentation addresses, and their attachments are plain text."
+    }
+   ]
+  }
+ ]
+}
