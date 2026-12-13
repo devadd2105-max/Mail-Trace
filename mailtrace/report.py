@@ -126,7 +126,7 @@ def html_report(m, findings, origin):
     atts = "".join(f"<tr><td class='mono'>{e(a['name'])}</td><td>{e(a['type'])}</td><td class='mono'>{a['sha256']}</td></tr>" for a in d["attachments"])
     auth = ", ".join(f"{k}={v}" for k, v in d["authentication"].items()) or "none recorded"
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mail-Trace report</title><style>{CSS}</style></head><body><main>
+<meta name="description" content="Mail-Trace report: findings and next steps."><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%23060b1f%27%2F%3E%3Ctext%20x%3D%2716%27%20y%3D%2721.5%27%20font-family%3D%27monospace%27%20font-size%3D%2715%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fdc500%27%3EMT%3C%2Ftext%3E%3C%2Fsvg%3E"><title>Mail-Trace report</title><style>{CSS}@media(max-width:700px){{body{{margin:12px!important;padding:8px!important}}table{{display:block;overflow-x:auto;max-width:100%}}pre{{white-space:pre-wrap}}}}</style></head><body><main>
 <div class="term"><h1>mail-trace report</h1><div class="mu">{e(d['subject'])}</div><div class="mono mu">{e(d['from'])}</div></div>
 <div class="term"><div class="v v-{vc}">{e(d['verdict'])} &middot; {d['score']}/100</div><div>{e(d['next_step'])}</div>
 <div class="mu mono">{e(auth)}</div></div>
